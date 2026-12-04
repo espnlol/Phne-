@@ -329,8 +329,80 @@ svg{display:block}
 
 .dim{position:absolute;inset:0;z-index:100;background:#000;opacity:0;pointer-events:none;transition:opacity .15s}
 
+/* ---------- chrome theme (liquid metal + deep space) ---------- */
+:root{
+  --chrome:linear-gradient(155deg,#ffffff 0%,#d9dde2 15%,#7f858e 33%,#f1f3f5 49%,#9ba1a9 63%,#fdfdfe 79%,#aeb4bb 100%);
+  --chrome-soft:linear-gradient(155deg,#ffffff 0%,#e3e6ea 18%,#a4aab2 36%,#f4f5f7 52%,#b8bdc4 68%,#fdfdfe 84%,#c3c8ce 100%);
+  --chrome-text:linear-gradient(180deg,#ffffff 0%,#e6e9ed 42%,#9097a0 52%,#eef1f4 70%,#ffffff 100%);
+  --cosmic:#7fdcff;
+  --win-chrome:radial-gradient(130% 70% at 50% -10%,#262b55 0%,#0a0c1a 55%,#04050a 100%);
+}
+.screen.chrome{background:#03040a}
+.chrome .wallpaper{background:radial-gradient(90% 50% at 85% 12%,#1d2466 0%,transparent 62%),radial-gradient(80% 45% at 8% 88%,#2b0f55 0%,transparent 60%),#03040a}
+.chrome .wallpaper i{opacity:.32}
+.chrome .wallpaper .b1{background:#5b3cff}
+.chrome .wallpaper .b2{background:#00a8ff}
+.chrome .wallpaper .b3{background:#1b1f7a}
+.chrome .wallpaper .b4{background:#d6f6ff;opacity:.12}
+.cosmos{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s;pointer-events:none}
+.chrome .cosmos{opacity:1}
+.cosmos .tw{animation:twinkle 2.6s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.12}}
+
+.chrome .icon{background:var(--chrome)!important;
+  box-shadow:0 5px 14px -4px rgba(0,0,0,.75),0 0 0 .5px rgba(255,255,255,.4),0 0 22px -8px rgba(127,220,255,.55)}
+.chrome .icon::after{background:linear-gradient(160deg,rgba(255,255,255,.65),rgba(255,255,255,0) 38%),linear-gradient(0deg,rgba(40,60,90,.25),transparent 45%);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -2px 4px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.3)}
+.chrome .icon::before{content:"";position:absolute;inset:-50%;z-index:1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,rgba(170,235,255,.6) 53%,transparent 60%);
+  transform:translateX(-110%);animation:glint 8s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes glint{0%,82%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+.chrome .icon > svg{filter:grayscale(1) brightness(.26) drop-shadow(0 1px 0 rgba(255,255,255,.9))}
+.chrome .icon > svg.clockface{filter:grayscale(1) drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.chrome .cal-ico{color:#1d2026}
+.chrome .cal-ico b{color:#2c4f7c}
+.chrome .label{color:#eef1f4;text-shadow:0 0 4px #000,0 0 2px #000,0 1px 3px #000}
+.chrome .badge{background:linear-gradient(180deg,#b5efff,#3f86ff);color:#031326;box-shadow:0 0 12px rgba(127,220,255,.8)}
+
+.chrome .glass{background:rgba(12,14,30,.42);
+  box-shadow:inset 0 0 0 1px rgba(225,235,245,.3),inset 0 1px 0 rgba(255,255,255,.55),0 0 26px -10px rgba(127,220,255,.45),0 14px 30px -12px rgba(0,0,0,.7)}
+.chrome .w-weather{background:var(--chrome-soft);color:#16191e;
+  box-shadow:inset 0 1px 1px #fff,inset 0 -2px 4px rgba(0,0,0,.25),0 0 26px -10px rgba(127,220,255,.5),0 14px 30px -12px rgba(0,0,0,.7)}
+.chrome .w-weather svg{filter:grayscale(1) brightness(.3)}
+.chrome .w-cal{background:linear-gradient(160deg,#2c3038,#0c0e12);color:#e9edf2;
+  box-shadow:inset 0 0 0 1px rgba(225,235,245,.25),inset 0 1px 0 rgba(255,255,255,.4),0 14px 30px -12px rgba(0,0,0,.7)}
+.chrome .wc-wd{color:var(--cosmic)}
+.chrome .wc-ev span{color:rgba(233,237,242,.6)}
+.chrome .bar i{background:linear-gradient(90deg,#fff,var(--cosmic))}
+.chrome .arc:not([stroke="#ff453a"]){stroke:var(--cosmic)}
+.chrome .isl-bars i{background:var(--cosmic)}
+.chrome .lock-time{background:var(--chrome-text);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 22px rgba(127,220,255,.45))}
+.chrome .cc-round.on{background:var(--chrome)!important}
+.chrome .cc-round.on svg{filter:brightness(.18)}
+.chrome .cc-slider .fill{background:var(--chrome-soft)}
+.chrome .cc-sq.on,.chrome .lock-btn.on{background:var(--chrome-soft)}
+.chrome .cc-focus.on .fi{background:linear-gradient(180deg,#9be7ff,#3f6bff)}
+.chrome .aw-list{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(225,235,245,.18)}
+.chrome .aw-hero h1{background:var(--chrome-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* settings: style picker */
+.aw-section{font-size:13px;text-transform:uppercase;letter-spacing:.04em;opacity:.6;margin:0 0 -16px 16px}
+.theme-opt{width:100%;text-align:left}
+.sw{width:44px;height:44px;border-radius:11px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.sw-aurora{background:linear-gradient(185deg,#141a4a,#33287a 38%,#9b3b85 70%,#ff8a4c)}
+.sw-chrome{background:var(--chrome)}
+.aw-t{flex:1;display:flex;flex-direction:column;gap:2px}
+.aw-t b{font-size:16px;font-weight:600}
+.aw-t span{font-size:13px;opacity:.7}
+.check{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.35;display:grid;place-items:center;flex:none}
+.theme-opt[aria-checked="true"] .check{opacity:1;background:#0a84ff;box-shadow:none}
+.chrome .theme-opt[aria-checked="true"] .check{background:var(--cosmic)}
+.theme-opt[aria-checked="true"] .check::after{content:"";width:10px;height:5px;border:solid #fff;border-width:0 0 2.2px 2.2px;transform:translateY(-1px) rotate(-45deg)}
+.chrome .theme-opt[aria-checked="true"] .check::after{border-color:#031326}
+
 @media (prefers-reduced-motion:reduce){
-  .wallpaper i,.swipe-hint,.sk{animation:none}
+  .wallpaper i,.swipe-hint,.sk,.cosmos .tw{animation:none}
+  .chrome .icon::before{display:none}
   .jiggle .wob{animation-duration:0s}
   .home.entering{animation:none}
   *{transition-duration:.01s!important}
@@ -385,8 +457,8 @@ svg{display:block}
             <div class="fill"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></div>
           <button class="cc-mod cc-sq" data-toggle="rotation" aria-label="Orientation Lock" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/></svg></button>
-          <button class="cc-mod cc-sq" data-toggle="mirror" aria-label="Screen Mirroring" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="13" height="10" rx="2"/><rect x="8" y="10" width="13" height="10" rx="2" fill="currentColor" fill-opacity=".25"/></svg></button>
+          <button class="cc-mod cc-sq" data-toggle="theme" aria-label="Chrome style" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M11 3l1.9 5.4L18 10l-5.1 1.6L11 17l-1.9-5.4L4 10l5.1-1.6z" fill="currentColor" fill-opacity=".25"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></button>
           <button class="cc-mod cc-sq" data-toggle="flash" aria-label="Flashlight" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 2h8v4l-2 4v11h-4V10L8 6z"/><path d="M12 13v2" stroke-linecap="round"/></svg></button>
           <button class="cc-mod cc-sq" data-app="clock" aria-label="Timer">
@@ -535,7 +607,7 @@ function iconHTML(id){
   if (a.clock) inner = clockFace();
   else if (a.cal) inner = `<span class="cal-ico"><b data-wd></b><span data-day></span></span>`;
   else inner = svg(a.g, a.fg || '#fff', a.sw || 2);
-  return `<span class="icon" style="background:${a.bg}">${inner}</span>`;
+  return `<span class="icon" style="background:${a.bg};--d:${(Math.random()*8).toFixed(2)}s">${inner}</span>`;
 }
 function appHTML(id){
   const a = A[id];
@@ -587,6 +659,36 @@ $('#notifs').innerHTML = [
   ['messages','Maya','now','Rooftop at 7? Bringing the good speaker.'],
   ['weather','Weather','12m ago','Rain likely after 4 PM. Maybe grab a jacket.'],
 ].map(([id,t,time,b]) => `<div class="notif glass">${iconHTML(id)}<div class="notif-b"><header>${t}<span>${time}</span></header>${b}</div></div>`).join('');
+function cosmosSVG(){
+  let seed = 7; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  let stars = '';
+  for (let i = 0; i < 170; i++) {
+    const big = rnd() > .92, r = big ? 1 + rnd() * 1.2 : .3 + rnd() * .7;
+    stars += `<circle cx="${(rnd()*400).toFixed(1)}" cy="${(rnd()*870).toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(.35+rnd()*.65).toFixed(2)}"${i % 7 === 0 ? ' class="tw" style="animation-delay:-' + (rnd()*2.6).toFixed(2) + 's"' : ''}/>`;
+  }
+  // energy band along a curve, with comic-style "crackle" bubbles around it
+  const P0 = [-30, 760], P1 = [150, 380], P2 = [440, 120];
+  let crackle = '';
+  for (let i = 0; i < 95; i++) {
+    const t = rnd(), u = 1 - t;
+    const x = u*u*P0[0] + 2*u*t*P1[0] + t*t*P2[0], y = u*u*P0[1] + 2*u*t*P1[1] + t*t*P2[1];
+    const dx = 2*u*(P1[0]-P0[0]) + 2*t*(P2[0]-P1[0]), dy = 2*u*(P1[1]-P0[1]) + 2*t*(P2[1]-P1[1]), len = Math.hypot(dx, dy);
+    const off = (rnd() - .5) * 2 * (18 + rnd() * 46), r = 1.5 + Math.pow(rnd(), 2.2) * 15;
+    crackle += `<circle cx="${(x - dy/len*off).toFixed(1)}" cy="${(y + dx/len*off).toFixed(1)}" r="${r.toFixed(1)}" fill="#02030a" stroke="#c8f3ff" stroke-width="${(.6 + r*.08).toFixed(2)}" stroke-opacity=".85"/>`;
+  }
+  const d = `M${P0} Q${P1} ${P2}`;
+  return `<svg class="cosmos" viewBox="0 0 400 870" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><filter id="cglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="cglow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+    ${stars}
+    <path d="${d}" fill="none" stroke="#3aa8ff" stroke-width="120" opacity=".28" filter="url(#cglow)"/>
+    <path d="${d}" fill="none" stroke="#9fe6ff" stroke-width="40" opacity=".5" filter="url(#cglow)"/>
+    <path d="${d}" fill="none" stroke="#e8fbff" stroke-width="6" opacity=".9" filter="url(#cglow2)"/>
+    <path d="${d}" fill="none" stroke="#fff" stroke-width="1.6"/>
+    ${crackle}</svg>`;
+}
+$('#wall').insertAdjacentHTML('beforeend', cosmosSVG());
 lock.prepend($('#wall').cloneNode(true));
 
 /* ---------- time ---------- */
@@ -668,24 +770,46 @@ function openApp(id, fromEl){
   const src = fromEl?.querySelector('.icon') || fromEl?.querySelector('.wob') || fromEl;
   const r = src ? toLocal(src.getBoundingClientRect()) : {x:screenEl.offsetWidth/2-30, y:screenEl.offsetHeight/2-30, w:60, h:60};
   const w = document.createElement('div');
-  const bg = a.winBg || (a.light ? 'var(--sys-bg)' : a.bg);
-  w.className = 'appwin' + (a.light ? ' light' : '');
+  const light = isLight(a), bg = winBg(a);
+  w.className = 'appwin' + (light ? ' light' : '');
   w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', a.n);
   w.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;border-radius:${src?.classList.contains('wob') ? 23 : r.w*.225}px;background:${bg}`;
   const hero = a.clock ? `<p class="big" data-time></p>` : `${iconHTML(id)}`;
   w.innerHTML = `<div class="aw-inner"><div class="aw-hero">${hero}<h1>${a.n}</h1><p>${a.t}</p></div>
-    <div class="aw-list">${[1,2,3,4].map(i => `<div class="aw-row"><span class="aw-dot"></span><span class="aw-lines"><span class="sk" style="width:${90 - i*13}%"></span><span class="sk" style="width:${40 + i*9}%"></span></span></div>`).join('')}</div></div>
+    ${id === 'settings' ? themePicker() : `<div class="aw-list">${[1,2,3,4].map(i => `<div class="aw-row"><span class="aw-dot"></span><span class="aw-lines"><span class="sk" style="width:${90 - i*13}%"></span><span class="sk" style="width:${40 + i*9}%"></span></span></div>`).join('')}</div>`}</div>
     <button class="aw-home" aria-label="Go to Home Screen"></button>`;
   screenEl.insertBefore(w, $('#cc'));
   tick();
   w.offsetWidth;
   const rad = getComputedStyle(screenEl).borderRadius;
   requestAnimationFrame(() => { w.classList.add('open'); Object.assign(w.style, {left:'0px', top:'0px', width:'100%', height:'100%', borderRadius:rad}); });
-  openWin = {w, el:fromEl};
+  openWin = {w, el:fromEl, id};
   home.classList.add('behind');
-  statusbar.classList.toggle('dark', !!a.light && !a.winBg && !darkMQ.matches);
+  statusbar.classList.toggle('dark', light && !a.winBg && !darkMQ.matches);
+  w.querySelectorAll('[data-theme]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
   w.querySelector('.aw-home').focus({preventScroll:true});
   homeBarGesture(w.querySelector('.aw-home'), closeApp);
+}
+const isChrome = () => screenEl.classList.contains('chrome');
+const isLight = a => !!a.light && !isChrome();
+const winBg = a => isChrome() ? 'var(--win-chrome)' : a.winBg || (a.light ? 'var(--sys-bg)' : a.bg);
+function themePicker(){
+  const t = isChrome() ? 'chrome' : 'aurora';
+  return `<div class="aw-section">Home Screen Style</div><div class="aw-list" role="radiogroup" aria-label="Home Screen Style">${[
+    ['aurora','Aurora','Warm gradient, colorful icons'],
+    ['chrome','Chrome','Liquid metal icons, deep space']
+  ].map(([k,n,d]) => `<button class="aw-row theme-opt" role="radio" data-theme="${k}" aria-checked="${k===t}"><span class="sw sw-${k}"></span><span class="aw-t"><b>${n}</b><span>${d}</span></span><span class="check"></span></button>`).join('')}</div>`;
+}
+function setTheme(t, save = true){
+  if (!['aurora','chrome'].includes(t)) t = 'aurora';
+  const on = t === 'chrome';
+  screenEl.classList.toggle('chrome', on);
+  const tb = cc.querySelector('[data-toggle="theme"]'); tb.classList.toggle('on', on); tb.setAttribute('aria-pressed', on);
+  $$('[data-theme]').forEach(b => b.setAttribute('aria-checked', b.dataset.theme === t));
+  document.querySelector('meta[name="theme-color"]').content = on ? '#03040a' : '#141a4a';
+  if (openWin) { const a = A[openWin.id]; openWin.w.style.background = winBg(a); openWin.w.classList.toggle('light', isLight(a));
+    statusbar.classList.toggle('dark', isLight(a) && !a.winBg && !darkMQ.matches); }
+  if (save) try { localStorage.setItem('phne-theme', t); } catch {}
 }
 function closeApp(){
   if (!openWin) return;
@@ -861,6 +985,7 @@ cc.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', ()
   if (k === 'wifi') statusbar.classList.toggle('nowifi', !on);
   if (k === 'cellular') statusbar.classList.toggle('nocell', !on);
   if (k === 'flash') { $('#lockFlash').classList.toggle('on', on); }
+  if (k === 'theme') setTheme(on ? 'chrome' : 'aurora');
 }));
 cc.querySelectorAll('[data-app]').forEach(b => b.addEventListener('click', () => { closeCC(); setTimeout(() => openApp(b.dataset.app, null), 200); }));
 
@@ -932,6 +1057,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' && !openWin) goPage(pageIdx() + 1);
   if (e.key === 'ArrowLeft' && !openWin) goPage(pageIdx() - 1);
   if ((e.key === 'l' || e.key === 'L') && !e.metaKey && !e.ctrlKey) lockPhone();
+  if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey) setTheme(isChrome() ? 'aurora' : 'chrome');
   if ((e.key === 'c' || e.key === 'C') && !e.metaKey && !e.ctrlKey) cc.classList.contains('open') ? closeCC() : openCC();
 });
 
@@ -943,6 +1069,11 @@ function fit(){
   dev.style.transform = `scale(${s})`;
 }
 fit(); addEventListener('resize', fit);
+
+let startTheme = 'aurora';
+try { startTheme = localStorage.getItem('phne-theme') || startTheme; } catch {}
+startTheme = new URLSearchParams(location.search).get('theme') || startTheme;
+setTheme(startTheme, false);
 })();
 </script>
 </body>

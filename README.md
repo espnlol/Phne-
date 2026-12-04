@@ -19,4 +19,29 @@ Open `index.html` in a browser. On a computer it renders inside a phone frame. O
 
 Also included: a live clock icon, calendar date and status bar time; your real battery level where the browser exposes it; a music widget that drives the Dynamic Island; light and dark mode; and Reduce Motion support.
 
+## Styles
+
+There are two Home Screen styles. Switch between them in **Settings → Home Screen Style**, with the ✦ button in Control Center, or by pressing T. Your choice is remembered, and `index.html?theme=chrome` opens straight into Chrome.
+
+- **Aurora** (default): warm gradient wallpaper and colorful icons.
+- **Chrome**: liquid-metal icons with a light glint that sweeps across them, a deep-space wallpaper with a glowing energy streak and comic-style crackle, silver lock-screen clock and a cosmic-cyan accent.
+
+![Chrome style](docs/chrome-home.png)
+
+![Chrome icons](docs/chrome-icons.png)
+
+### Use the Chrome look on your real iPhone
+
+`icons/chrome/` has all 29 icons as 512×512 PNGs, and `icons/chrome-wallpaper.png` is a 1290×2796 wallpaper. Get them onto your phone first (download from GitHub, AirDrop or iCloud Drive) and save them to Photos.
+
+For the wallpaper: Settings → Wallpaper → Add New Wallpaper → Photos.
+
+For each app icon:
+1. Open the **Shortcuts** app, tap **+**, then **Add Action** → **Open App**, and pick the app.
+2. Open the shortcut's details and choose **Add to Home Screen**.
+3. Tap the icon preview → **Choose Photo** → pick the matching chrome icon, name it, and tap **Add**.
+4. Move the original app to the App Library so only the chrome version shows.
+
+The icons are generic symbols (phone, messages, music and so on), not other companies' logos. The Calendar and Clock PNGs are snapshots, so they won't show the live date or time.
+
 All app icons and artwork are original drawings, and the names, songs and people are made up.
