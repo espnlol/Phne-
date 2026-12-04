@@ -21,7 +21,7 @@ Also included: a live clock icon, calendar date and status bar time; your real b
 
 ## Styles
 
-There are two Home Screen styles. Switch between them in **Settings → Home Screen Style**, with the ✦ button in Control Center, or by pressing T. Your choice is remembered, and `index.html?theme=chrome` opens straight into Chrome.
+There are two Home Screen styles. Switch between them in the demo's own **Settings** app (page 2) → **Home Screen Style**, with the ✦ button in Control Center, or by pressing T. Your choice is remembered, and `index.html?theme=chrome` opens straight into Chrome.
 
 - **Aurora** (default): warm gradient wallpaper and colorful icons.
 - **Chrome**: liquid-metal icons with a light glint that sweeps across them, a deep-space wallpaper with a glowing energy streak and comic-style crackle, silver lock-screen clock and a cosmic-cyan accent.
@@ -32,7 +32,7 @@ There are two Home Screen styles. Switch between them in **Settings → Home Scr
 
 ### Use the Chrome look on your real iPhone
 
-`icons/chrome/` has all 29 icons as 512×512 PNGs, and `icons/chrome-wallpaper.png` is a 1290×2796 wallpaper. Get them onto your phone first (download from GitHub, AirDrop or iCloud Drive) and save them to Photos.
+`icons/chrome/` has all 29 icons as 512×512 PNGs, and `icons/chrome-wallpaper.png` is a 1320×2868 wallpaper (iPhone 16 Pro Max resolution). Get them onto your phone first (download from GitHub, AirDrop or iCloud Drive) and save them to Photos.
 
 For the wallpaper: Settings → Wallpaper → Add New Wallpaper → Photos.
 
